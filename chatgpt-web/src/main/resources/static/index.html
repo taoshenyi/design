@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>ChatGPT Web</title>
+    <script>
+        async function sendMessage() {
+            const message = document.getElementById('message').value;
+            const response = await fetch('/api/chat', {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify({message})
+            });
+            const data = await response.json();
+            document.getElementById('response').innerText = data.reply;
+        }
+    </script>
+</head>
+<body>
+<h1>ChatGPT Web</h1>
+<textarea id="message" rows="4" cols="50" placeholder="Say something..."></textarea><br/>
+<button onclick="sendMessage()">Send</button>
+<pre id="response"></pre>
+</body>
+</html>
