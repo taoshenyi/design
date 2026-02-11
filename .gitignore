@@ -32,5 +32,8 @@ build/
 ### VS Code ###
 .vscode/
 
+### Gradle ###
+.gradle/
+
 ### Mac ###
 .DS_Store
